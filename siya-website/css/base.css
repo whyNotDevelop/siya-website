@@ -1,0 +1,48 @@
+/* ==========================================================
+   base.css — reset, element defaults, accessibility helpers.
+   Styles plain HTML elements only. No classes for layout.
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); }
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: var(--text-base) / 1.6 var(--font-body);
+  overflow-x: hidden;               /* safety net: never scroll sideways */
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+h1, h2, h3 { margin: 0 0 var(--space-sm); font-family: var(--font-heading); line-height: 1.1; }
+h1 { font-size: var(--text-hero); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+
+p { max-width: 60ch; margin: 0 0 var(--space-sm); }
+
+a { color: var(--color-accent); }
+a:hover { color: var(--color-accent-hover); }
+
+/* Visible keyboard focus on everything interactive */
+:focus-visible { outline: 3px solid var(--color-accent-hover); outline-offset: 3px; }
+
+/* Accessibility helpers */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.skip-link {
+  position: absolute; left: -999px; top: 0; z-index: 100;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-accent); color: var(--color-on-accent);
+}
+.skip-link:focus { left: 0; }
+
+/* Respect people who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

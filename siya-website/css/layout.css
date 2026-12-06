@@ -1,0 +1,30 @@
+/* ==========================================================
+   layout.css — page structure: container, sections, grids.
+   Mobile-first. Breakpoints: 48em (tablet), 64em (desktop).
+   (CSS cannot use variables inside @media, so they live here.)
+   ========================================================== */
+
+/* Sticky-footer layout: footer always sits at the bottom */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+main { flex: 1; }
+
+/* Centred content column */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+/* Vertical rhythm between page sections */
+.section { padding-block: var(--space-xl) var(--space-lg); }
+.section--surface { background: var(--color-surface); }
+
+/* One column on phones, more as the screen grows */
+.grid { display: grid; gap: var(--space-md); }
+
+@media (min-width: 48em) {
+  .container { padding-inline: var(--space-lg); }
+  .grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .grid--2 { grid-template-columns: repeat(2, 1fr); }
+}

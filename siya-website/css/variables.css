@@ -1,0 +1,54 @@
+/* ==========================================================
+   variables.css — THE ONLY FILE YOU EDIT TO CHANGE THE THEME
+   Layer 1: brand palette. Layer 2: semantic tokens the rest
+   of the CSS uses. No other file contains a colour or font.
+   ========================================================== */
+:root {
+  /* --- Brand palette --- */
+  --color-charcoal: #1A1A1A;
+  --color-black: #0D0D0D;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F2D67C;
+  --color-white: #FFFFFF;
+  --color-grey: #A0A0A0;
+  --color-whatsapp: #25D366;          /* third-party brand colour */
+
+  /* --- Semantic colours (used by the CSS) --- */
+  --color-background: var(--color-black);
+  --color-surface: var(--color-charcoal);
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-text: var(--color-white);
+  --color-text-muted: var(--color-grey);
+  --color-accent: var(--color-gold);
+  --color-accent-hover: var(--color-gold-light);
+  --color-on-accent: var(--color-black);   /* text on gold or green */
+  --color-overlay: rgba(13, 13, 13, 0.92);
+
+  /* --- Fonts --- */
+  --font-heading: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+
+  /* --- Type scale (fluid: grows from phone to desktop) --- */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  --text-hero: clamp(2.5rem, 1.8rem + 4vw, 5rem);
+
+  /* --- Spacing --- */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 3rem;
+  --space-xl: 5rem;
+
+  /* --- Layout & shape --- */
+  --container-width: 72rem;
+  --radius-sm: 0.5rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --tap-size: 2.75rem;        /* 44px minimum touch target */
+  --header-height: 4rem;
+  --float-size: 3.5rem;       /* WhatsApp button size */
+  --transition: 0.2s ease;
+}

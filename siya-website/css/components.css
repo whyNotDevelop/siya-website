@@ -1,0 +1,93 @@
+/* ==========================================================
+   components.css — reusable pieces: buttons, header, footer,
+   WhatsApp floating button.
+   ========================================================== */
+
+/* ----- Buttons (min 44px tall) ----- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-height: var(--tap-size); padding: 0.75rem 1.5rem;
+  border: 2px solid var(--color-accent); border-radius: var(--radius-pill);
+  background: transparent; color: var(--color-accent);
+  font: 700 var(--text-base) var(--font-body); text-decoration: none; cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.btn:hover { border-color: var(--color-accent-hover); color: var(--color-accent-hover); }
+.btn--solid { background: var(--color-accent); color: var(--color-on-accent); }
+.btn--solid:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); color: var(--color-on-accent); }
+
+/* ----- Header ----- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--color-overlay); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+}
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-height); }
+
+.logo { font: 800 1.125rem var(--font-heading); color: var(--color-text); text-decoration: none; }
+.logo:hover { color: var(--color-accent); }
+
+/* Menu button (phones only) */
+.nav-toggle {
+  min-width: var(--tap-size); min-height: var(--tap-size);
+  background: none; border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  color: var(--color-text); font-size: 1.5rem; cursor: pointer;
+}
+
+/* Phone menu: a panel under the header, hidden until opened */
+.nav {
+  display: none; position: absolute; top: var(--header-height); left: 0; right: 0;
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+  background: var(--color-surface); border-bottom: 1px solid var(--color-border);
+}
+.nav.is-open { display: block; }
+.nav ul { margin: 0 0 var(--space-sm); padding: 0; list-style: none; }
+.nav a:not(.btn) {
+  display: flex; align-items: center; min-height: var(--tap-size);
+  color: var(--color-text); font-weight: 500; text-decoration: none;
+}
+.nav a:not(.btn):hover, .nav a[aria-current="page"] { color: var(--color-accent); }
+
+/* ----- Footer ----- */
+.site-footer {
+  padding-block: var(--space-lg);
+  padding-bottom: calc(var(--space-lg) + var(--float-size));   /* room for the WhatsApp button */
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface); color: var(--color-text-muted); font-size: var(--text-sm);
+}
+.site-footer__inner { display: grid; gap: var(--space-md); }
+.site-footer h2 { font-size: var(--text-base); color: var(--color-text); }
+.site-footer ul { margin: 0; padding: 0; list-style: none; }
+.site-footer a { display: inline-flex; align-items: center; min-height: var(--tap-size); color: var(--color-text); text-decoration: none; }
+.site-footer a:hover { color: var(--color-accent); }
+.site-footer__copy { margin: 0; max-width: none; }
+
+/* ----- WhatsApp floating button ----- */
+.whatsapp-float {
+  position: fixed; z-index: 60;
+  right: max(var(--space-sm), env(safe-area-inset-right));
+  bottom: max(var(--space-sm), env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-width: var(--float-size); height: var(--float-size); padding: 0 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-whatsapp); color: var(--color-on-accent);
+  font-weight: 700; text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  transition: transform var(--transition);
+}
+.whatsapp-float:hover { color: var(--color-on-accent); transform: scale(1.06); }
+.whatsapp-float svg { width: 1.75rem; height: 1.75rem; fill: currentColor; }
+.whatsapp-float__label { display: none; }   /* icon only on phones */
+
+/* ----- Tablet: footer in columns, WhatsApp shows its label ----- */
+@media (min-width: 48em) {
+  .site-footer__inner { grid-template-columns: 2fr 1fr 1fr; }
+  .whatsapp-float__label { display: inline; }
+}
+
+/* ----- Desktop: menu button disappears, nav sits in the header bar ----- */
+@media (min-width: 64em) {
+  .nav-toggle { display: none; }
+  .nav { display: flex; align-items: center; gap: var(--space-md); position: static; padding: 0; background: none; border: 0; }
+  .nav ul { display: flex; gap: var(--space-md); margin: 0; }
+}
