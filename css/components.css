@@ -58,7 +58,7 @@
 .site-footer__inner { display: grid; gap: var(--space-md); }
 .site-footer h2 { font-size: var(--text-base); color: var(--color-text); }
 .site-footer ul { margin: 0; padding: 0; list-style: none; }
-.site-footer a { display: inline-flex; align-items: center; min-height: var(--tap-size); color: var(--color-text); text-decoration: none; }
+.site-footer a { overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: var(--tap-size); color: var(--color-text); text-decoration: none; }
 .site-footer a:hover { color: var(--color-accent); }
 .site-footer__copy { margin: 0; max-width: none; }
 
@@ -94,17 +94,17 @@
 
 /* ===== Home: hero text and photo ===== */
 .eyebrow { margin-bottom: var(--space-xs); color: var(--color-accent); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.hero__lead { font-size: var(--text-base); color: var(--color-text-muted); }
-@media (min-width: 48em) { .hero__lead { font-size: var(--text-lg); } }
+.lead { font-size: var(--text-base); color: var(--color-text-muted); }
+@media (min-width: 48em) { .lead { font-size: var(--text-lg); } }
 
-.hero__photo { margin: 0; }
-.hero__photo img {
+.hero__photo, .about__photo { margin: 0; }
+.hero__photo img, .about__photo img {
   width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 20%;  /* short crop on phones keeps the player near the top */
   border: 2px solid var(--color-accent); border-radius: var(--radius-lg);
   background: var(--color-surface);   /* shows as a gold-framed box until the photo is added */
 }
 
-@media (min-width: 48em) { .hero__photo img { aspect-ratio: 4 / 5; object-position: center top; } }
+@media (min-width: 48em) { .hero__photo img, .about__photo img { aspect-ratio: 4 / 5; object-position: center top; } }
 
 /* ===== Play icon (pure CSS: triangle = play, two bars = pause) ===== */
 .play-icon {
@@ -140,8 +140,8 @@
 .player__status { margin: var(--space-xs) 0 0; color: var(--color-accent-hover); font-size: var(--text-sm); }
 
 /* Booking buttons under the player: stacked on phones, side by side from tablet */
-.hero__actions { display: flex; flex-direction: column; gap: var(--space-sm); margin-top: var(--space-md); }
-@media (min-width: 48em) { .hero__actions { flex-direction: row; } }
+.actions { display: flex; flex-direction: column; gap: var(--space-sm); margin-top: var(--space-md); }
+@media (min-width: 48em) { .actions { flex-direction: row; } }
 
 /* ===== Listen preview cards ===== */
 .demo-card {
@@ -152,3 +152,33 @@
 .demo-card h3 { margin: 0; }
 .demo-card .btn { font-size: var(--text-sm); }
 .listen__more { margin: var(--space-md) 0 0; color: var(--color-text-muted); }
+
+/* ===== Inner pages (Voice Over, About) ===== */
+.page-head { padding-block: var(--space-lg) var(--space-md); }
+.page-head h1 { font-size: var(--text-title); }
+
+/* Service cards */
+.card { padding: var(--space-md); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
+.card h3 { margin-bottom: var(--space-xs); color: var(--color-accent); }
+.card p { margin: 0; color: var(--color-text-muted); }
+
+/* Smaller play button for lists of demos */
+.play-btn--small .play-btn__circle { width: 3.5rem; height: 3.5rem; font-size: 1.25rem; }
+.play-btn--small .play-btn__text { font-size: var(--text-base); }
+
+.note { margin: var(--space-md) 0 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+
+/* Closing call to action */
+.page-cta { text-align: center; }
+.page-cta .actions { justify-content: center; }
+
+/* About page text */
+.prose h2 { margin-top: var(--space-lg); color: var(--color-accent); }
+.prose h2:first-child { margin-top: 0; }
+.quote {
+  margin: var(--space-md) 0 0; padding: var(--space-md);
+  border-left: 4px solid var(--color-accent); border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  background: var(--color-surface);
+  font: 700 var(--text-xl) / 1.3 var(--font-heading);
+}
+.quote p { max-width: none; margin: 0; }
