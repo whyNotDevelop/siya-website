@@ -25,6 +25,24 @@ main { flex: 1; }
 
 @media (min-width: 48em) {
   .container { padding-inline: var(--space-lg); }
-  .grid--3 { grid-template-columns: repeat(3, 1fr); }
-  .grid--2 { grid-template-columns: repeat(2, 1fr); }
+  .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ===== Home: hero layout =====
+   Phone order: text, photo, player + buttons.
+   Tablet and up: text and player on the left, photo on the right. */
+.hero { padding-block: var(--space-md) var(--space-xl); }
+.hero__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }  /* minmax(0) stops wide content stretching the column */
+
+@media (min-width: 48em) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-areas: "content photo" "listen photo";
+    align-items: center;
+    column-gap: var(--space-lg);
+  }
+  .hero__content { grid-area: content; align-self: end; }
+  .hero__photo { grid-area: photo; }
+  .hero__listen { grid-area: listen; align-self: start; }
 }

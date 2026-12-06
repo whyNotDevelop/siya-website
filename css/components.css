@@ -91,3 +91,64 @@
   .nav { display: flex; align-items: center; gap: var(--space-md); position: static; padding: 0; background: none; border: 0; }
   .nav ul { display: flex; gap: var(--space-md); margin: 0; }
 }
+
+/* ===== Home: hero text and photo ===== */
+.eyebrow { margin-bottom: var(--space-xs); color: var(--color-accent); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.hero__lead { font-size: var(--text-base); color: var(--color-text-muted); }
+@media (min-width: 48em) { .hero__lead { font-size: var(--text-lg); } }
+
+.hero__photo { margin: 0; }
+.hero__photo img {
+  width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 20%;  /* short crop on phones keeps the player near the top */
+  border: 2px solid var(--color-accent); border-radius: var(--radius-lg);
+  background: var(--color-surface);   /* shows as a gold-framed box until the photo is added */
+}
+
+@media (min-width: 48em) { .hero__photo img { aspect-ratio: 4 / 5; object-position: center top; } }
+
+/* ===== Play icon (pure CSS: triangle = play, two bars = pause) ===== */
+.play-icon {
+  display: inline-block; flex: none; width: 1em; height: 1em;
+  background: currentColor; clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+}
+[aria-pressed="true"] > .play-icon,
+[aria-pressed="true"] .play-icon {
+  clip-path: none;
+  background: linear-gradient(90deg, currentColor 0 32%, transparent 32% 68%, currentColor 68% 100%);
+}
+
+/* ===== Hero player ===== */
+.player { padding: var(--space-md); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.play-btn { display: flex; align-items: center; gap: var(--space-sm); min-height: var(--tap-size); color: var(--color-text); text-decoration: none; }
+.play-btn:hover { color: var(--color-accent-hover); }
+.play-btn__circle {
+  position: relative; flex: none; display: grid; place-items: center;
+  width: 5rem; height: 5rem; border-radius: 50%;
+  background: var(--color-accent); color: var(--color-on-accent); font-size: 1.75rem;
+  transition: background var(--transition), transform var(--transition);
+}
+.play-btn:hover .play-btn__circle { background: var(--color-accent-hover); transform: scale(1.05); }
+.play-btn__text { font: 700 var(--text-lg) var(--font-heading); line-height: 1.2; }
+
+/* Gold ring pulses while audio plays */
+.play-btn__circle::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--color-accent); border-radius: 50%; opacity: 0; }
+.play-btn[aria-pressed="true"] .play-btn__circle::after { animation: ring 1.4s ease-out infinite; }
+@keyframes ring { from { opacity: 0.8; transform: scale(1); } to { opacity: 0; transform: scale(1.5); } }
+
+.player__bar { height: 0.25rem; margin-top: var(--space-sm); border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden; }
+.player__bar span { display: block; width: 0; height: 100%; background: var(--color-accent); }
+.player__status { margin: var(--space-xs) 0 0; color: var(--color-accent-hover); font-size: var(--text-sm); }
+
+/* Booking buttons under the player: stacked on phones, side by side from tablet */
+.hero__actions { display: flex; flex-direction: column; gap: var(--space-sm); margin-top: var(--space-md); }
+@media (min-width: 48em) { .hero__actions { flex-direction: row; } }
+
+/* ===== Listen preview cards ===== */
+.demo-card {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);
+  padding: var(--space-md); background: var(--color-background);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+}
+.demo-card h3 { margin: 0; }
+.demo-card .btn { font-size: var(--text-sm); }
+.listen__more { margin: var(--space-md) 0 0; color: var(--color-text-muted); }
