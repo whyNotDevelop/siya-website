@@ -14,7 +14,9 @@ Voice Over Artist & Public Speaker, Durban. Vanilla HTML, CSS and JS. No framewo
 Open `index.html` in a browser, or run `npx serve` in this folder.
 
 ## Before launch
-Replace `27000000000` (WhatsApp) and `hello@example.com` in the header/footer blocks.
+Contact details are set (WhatsApp 27738103176 and email). If they change, update them on every page.
 
 ## Build log
 - [x] Setup: structure, variables, base, layout, header, footer, WhatsApp button
+- [x] Home page, Voice Over page, About page
+- [x] Speaking page, Contact page (form sends via WhatsApp, no backend)

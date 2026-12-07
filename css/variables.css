@@ -33,6 +33,7 @@
   --text-base: 1rem;
   --text-lg: 1.25rem;
   --text-xl: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  --text-title: clamp(2rem, 1.6rem + 2.5vw, 3.25rem);   /* inner page titles */
   --text-hero: clamp(2.5rem, 1.8rem + 4vw, 5rem);
 
   /* --- Spacing --- */
