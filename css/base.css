@@ -2,7 +2,9 @@
    base.css — reset, element defaults, accessibility helpers.
    Styles plain HTML elements only. No classes for layout.
    ========================================================== */
-*, *::before, *::after { box-sizing: border-box; }
+/* ===== Overflow protection (global) =====
+   Every box includes its padding and border in its width, and nothing may be wider than its parent. */
+*, *::before, *::after { box-sizing: border-box; max-width: 100%; }
 
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); }
 
@@ -11,7 +13,9 @@ body {
   background: var(--color-background);
   color: var(--color-text);
   font: var(--text-base) / 1.6 var(--font-body);
-  overflow-x: hidden;               /* safety net: never scroll sideways */
+  overflow-x: hidden;               /* last-resort safety net (set on body only: also setting it on html breaks the sticky header) */
+  overflow-wrap: break-word;        /* a long word wraps inside its box instead of spilling out. Inherited by every element */
+  word-break: break-word;               /* safety net: never scroll sideways */
   -webkit-font-smoothing: antialiased;
 }
 

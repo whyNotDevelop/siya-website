@@ -21,7 +21,7 @@ main { flex: 1; }
 .section--surface { background: var(--color-surface); }
 
 /* One column on phones, more as the screen grows */
-.grid { display: grid; gap: var(--space-md); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }   /* minmax(0) lets cards shrink instead of stretching the column */
 
 @media (min-width: 48em) {
   .container { padding-inline: var(--space-lg); }
