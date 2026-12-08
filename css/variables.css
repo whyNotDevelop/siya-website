@@ -11,18 +11,16 @@
   --color-gold-light: #F2D67C;
   --color-white: #FFFFFF;
   --color-grey: #A0A0A0;
-  --color-whatsapp: #25D366;          /* third-party brand colour */
+  --color-whatsapp: #25D366;          /* third-party brand colour (same in both themes) */
+  --color-on-whatsapp: var(--color-black);
 
-  /* --- Semantic colours (used by the CSS) --- */
-  --color-background: var(--color-black);
-  --color-surface: var(--color-charcoal);
-  --color-border: rgba(255, 255, 255, 0.12);
-  --color-text: var(--color-white);
-  --color-text-muted: var(--color-grey);
-  --color-accent: var(--color-gold);
-  --color-accent-hover: var(--color-gold-light);
-  --color-on-accent: var(--color-black);   /* text on gold or green */
-  --color-overlay: rgba(13, 13, 13, 0.92);
+  /* --- Light-mode palette (Siya's colours) --- */
+  --color-ink: #111111;               /* headings */
+  --color-ink-soft: #4A4A4A;          /* body text */
+  --color-purple: #6D28D9;            /* primary: links, icons, highlights */
+  --color-orange: #FF5C00;            /* buttons only */
+  --color-lilac: #F5F3FF;             /* cards / second background */
+  --color-lilac-border: #E5E0FF;
 
   /* --- Fonts --- */
   --font-heading: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
@@ -52,4 +50,58 @@
   --header-height: 4rem;
   --float-size: 3.5rem;       /* WhatsApp button size */
   --transition: 0.2s ease;
+}
+
+/* ==========================================================
+   THEMES. The CSS only ever uses the --color-* names below.
+   Light is the default (also used if JavaScript is off).
+   js/theme.js sets <html data-theme="light|dark">.
+   ========================================================== */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --color-background: var(--color-white);
+  --color-surface: var(--color-lilac);            /* cards, second background */
+  --color-border: var(--color-lilac-border);
+  --color-overlay: rgba(255, 255, 255, 0.92);     /* sticky header */
+  --color-heading: var(--color-ink);
+  --color-subheading: var(--color-ink);           /* card titles, section titles */
+  --color-text: var(--color-ink-soft);
+  --color-text-muted: var(--color-ink-soft);
+  --color-primary: var(--color-purple);           /* links, icons, outlines, underlines */
+  --color-primary-hover: var(--color-purple);
+  --color-highlight: var(--color-purple);         /* the one purple word in a heading */
+  --color-button-bg: var(--color-orange);         /* orange = buttons only */
+  --color-button-bg-hover: var(--color-orange);
+  --color-button-text: var(--color-white);
+  --color-outline-hover-bg: var(--color-lilac);
+  --color-impact-bg: var(--color-purple);
+  --color-impact-text: var(--color-white);
+  --button-solid-size: 1.2rem;                    /* white on orange is 3.1:1, so the text is large + bold (passes WCAG AA for large text) */
+  --button-hover-shadow: 0 4px 14px rgba(255, 92, 0, 0.4);
+  --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] {                              /* the original dark look, unchanged */
+  color-scheme: dark;
+  --color-background: var(--color-black);
+  --color-surface: var(--color-charcoal);
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-overlay: rgba(13, 13, 13, 0.92);
+  --color-heading: var(--color-white);
+  --color-subheading: var(--color-gold);
+  --color-text: var(--color-white);
+  --color-text-muted: var(--color-grey);
+  --color-primary: var(--color-gold);
+  --color-primary-hover: var(--color-gold-light);
+  --color-highlight: var(--color-white);
+  --color-button-bg: var(--color-gold);
+  --color-button-bg-hover: var(--color-gold-light);
+  --color-button-text: var(--color-black);
+  --color-outline-hover-bg: transparent;
+  --color-impact-bg: var(--color-gold);
+  --color-impact-text: var(--color-black);
+  --button-solid-size: 1rem;
+  --button-hover-shadow: none;
+  --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.5);
 }

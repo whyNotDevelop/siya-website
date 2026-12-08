@@ -21,18 +21,18 @@ body {
 
 img, svg { display: block; max-width: 100%; }
 
-h1, h2, h3 { margin: 0 0 var(--space-sm); font-family: var(--font-heading); line-height: 1.1; }
+h1, h2, h3 { margin: 0 0 var(--space-sm); font-family: var(--font-heading); line-height: 1.1; color: var(--color-heading); }
 h1 { font-size: var(--text-hero); font-weight: 800; letter-spacing: -0.02em; }
 h2 { font-size: var(--text-xl); }
 h3 { font-size: var(--text-lg); }
 
 p { max-width: 60ch; margin: 0 0 var(--space-sm); }
 
-a { color: var(--color-accent); }
-a:hover { color: var(--color-accent-hover); }
+a { color: var(--color-primary); }
+a:hover { color: var(--color-primary-hover); }
 
 /* Visible keyboard focus on everything interactive */
-:focus-visible { outline: 3px solid var(--color-accent-hover); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--color-primary-hover); outline-offset: 3px; }
 
 /* Accessibility helpers */
 .visually-hidden {
@@ -42,7 +42,7 @@ a:hover { color: var(--color-accent-hover); }
 .skip-link {
   position: absolute; left: -999px; top: 0; z-index: 100;
   padding: var(--space-xs) var(--space-sm);
-  background: var(--color-accent); color: var(--color-on-accent);
+  background: var(--color-impact-bg); color: var(--color-impact-text);
 }
 .skip-link:focus { left: 0; }
 
@@ -50,3 +50,6 @@ a:hover { color: var(--color-accent-hover); }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* While the theme is switching, colour changes happen at once (no fade, no flash) */
+.no-transition, .no-transition *, .no-transition *::before, .no-transition *::after { transition: none !important; }

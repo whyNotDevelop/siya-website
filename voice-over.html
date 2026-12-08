@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Voice Over | Siyabulela Ngcobo</title>
   <meta name="description" content="Commercial, corporate, eLearning, radio promo, IVR and documentary voice over in South African English and isiZulu. Listen to demos and book Siyabulela.">
-  <meta name="theme-color" content="#0D0D0D">
+  <meta name="theme-color" content="#FFFFFF">
 
   <!-- Fonts: two families only, swapped in so text shows instantly -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
+
+  <!-- Applies the saved theme before the page paints (keep in <head>, no defer) -->
+  <script src="js/theme.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,7 +28,6 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="logo" href="index.html">Siyabulela Ngcobo</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">&#9776;</button>
       <nav class="nav" id="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -37,6 +39,13 @@
         </ul>
         <a class="btn btn--solid" href="contact.html#book">Book Siya</a>
       </nav>
+      <div class="site-header__tools">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">&#9776;</button>
+      </div>
     </div>
   </header>
 
@@ -45,7 +54,7 @@
     <!-- ===== PAGE TITLE ===== -->
     <section class="page-head" aria-labelledby="page-title">
       <div class="container">
-        <h1 id="page-title">Voice Over</h1>
+        <h1 id="page-title">Voice <span class="highlight">Over</span></h1>
         <p class="lead">Voice Over that sells. Warm, clear, and broadcast-ready in South African English and isiZulu. Fast turnaround.</p>
       </div>
     </section>
@@ -137,7 +146,7 @@
             <p class="player__status" role="status" hidden>Sorry, this demo could not be played. Please try again.</p>
           </div>
         </div>
-        <p class="note">Labels to be confirmed by Nteneshe.</p>
+        <p class="note">Labels to be confirmed by Siyabulela.</p>
       </div>
     </section>
 
