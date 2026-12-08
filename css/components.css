@@ -97,14 +97,26 @@
 .lead { font-size: var(--text-base); color: var(--color-text-muted); }
 @media (min-width: 48em) { .lead { font-size: var(--text-lg); } }
 
+/* ===== Photos (hero, about, speaking) =====
+   Rule: a photo is NEVER cropped. No fixed height, no aspect-ratio, no object-fit: cover.
+   The image keeps its own proportions, so the full face, headwear and chin always show. */
 .hero__photo, .about__photo, .split__photo { margin: 0; }
 .hero__photo img, .about__photo img, .split__photo img {
-  width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 20%;  /* short crop on phones keeps the player near the top */
+  display: block;
+  width: 100%; height: auto;                 /* phone: fill the width, height follows the photo */
+  aspect-ratio: auto;
+  object-fit: contain; object-position: top center;   /* safety net: if a box is ever forced, show everything */
   border: 2px solid var(--color-accent); border-radius: var(--radius-lg);
-  background: var(--color-surface);   /* shows as a gold-framed box until the photo is added */
+  background: var(--color-surface);          /* shows as a gold-framed box until the photo is added */
 }
 
-@media (min-width: 48em) { .hero__photo img, .about__photo img, .split__photo img { aspect-ratio: 4 / 5; object-position: center top; } }
+/* Tablet and up: limit the height so tall photos fit the screen, still without cropping */
+@media (min-width: 48em) {
+  .hero__photo img, .about__photo img, .split__photo img {
+    width: auto; max-width: 100%;
+    max-height: 80vh;                        /* shrinks the whole photo, proportions stay the same */
+  }
+}
 
 /* ===== Play icon (pure CSS: triangle = play, two bars = pause) ===== */
 .play-icon {
