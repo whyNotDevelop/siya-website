@@ -12,15 +12,21 @@
   --color-white: #FFFFFF;
   --color-grey: #A0A0A0;
   --color-whatsapp: #25D366;          /* third-party brand colour (same in both themes) */
-  --color-on-whatsapp: var(--color-black);
+  --color-on-whatsapp: var(--color-black);   /* dark text on WhatsApp green = 9.8:1 (white would be only 2:1) */
 
   /* --- Light-mode palette (Siya's colours) --- */
   --color-ink: #111111;               /* headings */
   --color-ink-soft: #4A4A4A;          /* body text */
-  --color-purple: #6D28D9;            /* primary: links, icons, highlights */
-  --color-orange: #6D28D9;            /* buttons only */
+  --color-purple: #6D28D9;            /* primary: links, icons, highlights, buttons (white on it = 7.1:1) */
+  --color-purple-deep: #5B21B6;       /* hover state for purple (white on it = 9:1) */
   --color-lilac: #F5F3FF;             /* cards / second background */
-  --color-lilac-border: #E5E0FF;
+  --color-lilac-border: #E5E0FF;      /* quiet card outlines (decorative only) */
+  --color-lilac-bright: #A78BFA;      /* purple that works on dark: 7.1:1 on black, 6.4:1 on charcoal */
+
+  /* --- Controls: player track, form-field outlines, icon-button outlines ---
+     Non-text UI needs at least 3:1 against what is behind it (WCAG 1.4.11). */
+  --color-track-light: #8F72D6;       /* 3.5:1 on the lilac card */
+  --color-track-dark: #7A7A7A;        /* 4.1:1 on charcoal */
 
   /* --- Fonts --- */
   --font-heading: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
@@ -56,37 +62,44 @@
    THEMES. The CSS only ever uses the --color-* names below.
    Light is the default (also used if JavaScript is off).
    js/theme.js sets <html data-theme="light|dark">.
+
+   Brand idea: PURPLE + GOLD in BOTH themes.
+     Light: purple leads, gold is a small decorative accent.
+     Dark:  gold leads, lilac (a light purple) is the accent.
    ========================================================== */
 :root,
 [data-theme="light"] {
   color-scheme: light;
   --color-background: var(--color-white);
   --color-surface: var(--color-lilac);            /* cards, second background */
-  --color-border: var(--color-lilac-border);
+  --color-border: var(--color-lilac-border);      /* quiet outlines (decorative) */
+  --color-track: var(--color-track-light);        /* player track + form-field outlines (3:1+) */
   --color-overlay: rgba(255, 255, 255, 0.92);     /* sticky header */
   --color-heading: var(--color-ink);
   --color-subheading: var(--color-ink);           /* card titles, section titles */
   --color-text: var(--color-ink-soft);
   --color-text-muted: var(--color-ink-soft);
-  --color-primary: var(--color-purple);           /* links, icons, outlines, underlines */
-  --color-primary-hover: var(--color-purple);
+  --color-primary: var(--color-purple);           /* links, icons, outlines */
+  --color-primary-hover: var(--color-purple-deep);
+  --color-accent: var(--color-lilac-bright);              /* DECORATION ONLY (underlines, quote bar). Never text: 2.1:1 on white */
   --color-highlight: var(--color-purple);         /* the one purple word in a heading */
-  --color-button-bg: var(--color-orange);         /* orange = buttons only */
-  --color-button-bg-hover: var(--color-orange);
+  --color-button-bg: var(--color-purple);
+  --color-button-bg-hover: var(--color-purple-deep);
   --color-button-text: var(--color-white);
   --color-outline-hover-bg: var(--color-lilac);
   --color-impact-bg: var(--color-purple);
   --color-impact-text: var(--color-white);
-  --button-solid-size: 1.2rem;                    /* white on orange is 3.1:1, so the text is large + bold (passes WCAG AA for large text) */
-  --button-hover-shadow: 0 4px 14px rgba(179, 0, 255, 0.502);
+  --button-solid-size: 1rem;                      /* white on purple is 7.1:1, so normal size passes AA */
+  --button-hover-shadow: 0 4px 14px rgba(109, 40, 217, 0.35);   /* same violet as the buttons */
   --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
-[data-theme="dark"] {                              /* the original dark look, unchanged */
+[data-theme="dark"] {
   color-scheme: dark;
   --color-background: var(--color-black);
   --color-surface: var(--color-charcoal);
   --color-border: rgba(255, 255, 255, 0.12);
+  --color-track: var(--color-track-dark);         /* player track + form-field outlines (3:1+) */
   --color-overlay: rgba(13, 13, 13, 0.92);
   --color-heading: var(--color-white);
   --color-subheading: var(--color-gold);
@@ -94,7 +107,8 @@
   --color-text-muted: var(--color-grey);
   --color-primary: var(--color-gold);
   --color-primary-hover: var(--color-gold-light);
-  --color-highlight: var(--color-white);
+  --color-accent: var(--color-gold);      
+  --color-highlight: var(--color-gold);   /* "Moves" is Gold, no longer plain white */
   --color-button-bg: var(--color-gold);
   --color-button-bg-hover: var(--color-gold-light);
   --color-button-text: var(--color-black);
