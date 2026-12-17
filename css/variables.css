@@ -11,6 +11,7 @@
   --color-gold-light: #F2D67C;
   --color-white: #FFFFFF;
   --color-grey: #A0A0A0;
+  --color-placeholder-light: #6B6B6B;   /* 4.9:1 on the lilac field, visibly lighter than typed text */
   --color-whatsapp: #25D366;          /* third-party brand colour (same in both themes) */
   --color-on-whatsapp: var(--color-black);   /* dark text on WhatsApp green = 9.8:1 (white would be only 2:1) */
 
@@ -79,6 +80,7 @@
   --color-subheading: var(--color-ink);           /* card titles, section titles */
   --color-text: var(--color-ink-soft);
   --color-text-muted: var(--color-ink-soft);
+  --color-placeholder: var(--color-placeholder-light);
   --color-primary: var(--color-purple);           /* links, icons, outlines */
   --color-primary-hover: var(--color-purple-deep);
   --color-accent: var(--color-lilac-bright);              /* DECORATION ONLY (underlines, quote bar). Never text: 2.1:1 on white */
@@ -105,6 +107,7 @@
   --color-subheading: var(--color-gold);
   --color-text: var(--color-white);
   --color-text-muted: var(--color-grey);
+  --color-placeholder: var(--color-grey);
   --color-primary: var(--color-gold);
   --color-primary-hover: var(--color-gold-light);
   --color-accent: var(--color-gold);      

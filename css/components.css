@@ -246,7 +246,8 @@
   font: var(--text-base) var(--font-body);      /* 16px stops iPhones zooming in on tap */
 }
 .form textarea { min-height: 8rem; resize: vertical; }
-.form ::placeholder { color: var(--color-text-muted); opacity: 1; }
+.form ::placeholder { color: var(--color-placeholder); opacity: 1; }
+.form select:invalid { color: var(--color-placeholder); }
 .form input:focus, .form select:focus, .form textarea:focus { border-color: var(--color-primary); }
 .form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 .form option { background: var(--color-surface); color: var(--color-text); }
